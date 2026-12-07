@@ -14,4 +14,5 @@ JWT_PASSPHRASE=$(rnd 32)
 CORS_ALLOW_ORIGIN=^https://([a-z0-9-]+\.)?magoumi\.me$
 ADMIN_PASSWORD=$(rnd 20)
 EOT
-chmod 600 .env.prod; echo "wrote .env.prod"
+chmod 600 .env.prod && chown 33:33 .env.prod  # www-data reads the mounted .env.local
+echo "wrote .env.prod"
