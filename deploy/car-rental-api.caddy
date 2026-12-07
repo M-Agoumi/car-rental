@@ -1,0 +1,4 @@
+car-rental-api.magoumi.me {
+	encode gzip
+	reverse_proxy car-rental-api:80
+}

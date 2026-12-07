@@ -1,0 +1,15 @@
+services:
+  api:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    container_name: car-rental-api
+    restart: unless-stopped
+    env_file: .env.prod
+    volumes:
+      - ./.env.prod:/var/www/app/.env.local:ro
+      - jwt:/var/www/app/config/jwt
+    networks: [web, db]
+networks:
+  web: { external: true }
+  db: { external: true }
+volumes:
+  jwt:
