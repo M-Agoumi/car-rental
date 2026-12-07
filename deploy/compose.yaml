@@ -1,3 +1,4 @@
+name: carrental
 services:
   api:
     build: { context: .., dockerfile: deploy/Dockerfile }
